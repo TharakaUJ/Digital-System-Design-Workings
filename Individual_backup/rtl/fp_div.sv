@@ -1,6 +1,6 @@
 // Divide datapath: restoring radix-2, DIV_STEPS quotient bits per clock.
 // Only sees finite, non-zero operands. Subnormal operands are normalised one
-// bit per cycle in PRE. Latency = 3 + ceil(26 / DIV_STEPS) cycles.
+// bit per cycle in PRE. Latency = 2 + ceil(26 / DIV_STEPS) cycles.
 //
 // The quotient Q = floor(ma * 2^(NQ-1) / mb) has its top bit at NQ-1 when
 // ma >= mb, else NQ-2. Bits below the 24 + guard bits, plus a non-zero

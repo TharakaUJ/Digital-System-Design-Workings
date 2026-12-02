@@ -7,7 +7,7 @@
 module tb_fp_unit;
     parameter int DIV_STEPS = 2;
     localparam int TIMEOUT  = 200;
-    localparam int DIV_LAT  = 3 + (26 + DIV_STEPS - 1) / DIV_STEPS;
+    localparam int DIV_LAT  = 2 + (26 + DIV_STEPS - 1) / DIV_STEPS;
 
     logic        clk = 0, rst = 1, start = 0;
     logic [1:0]  operation = 0, rnd_mode = 0;

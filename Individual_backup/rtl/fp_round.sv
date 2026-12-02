@@ -21,11 +21,12 @@ module fp_round (
 );
     localparam logic [1:0] RNE = 2'd0, RTZ = 2'd1, RDN = 2'd2, RUP = 2'd3;
 
-    function automatic logic round_up(input logic lsb, input logic gd, input logic sk);
-        case (rm)
+    function automatic logic round_up(input logic [1:0] mode, input logic neg,
+                                      input logic lsb, input logic gd, input logic sk);
+        case (mode)
             RNE:     round_up = gd & (sk | lsb);
-            RDN:     round_up = sign & (gd | sk);
-            RUP:     round_up = ~sign & (gd | sk);
+            RDN:     round_up = neg & (gd | sk);
+            RUP:     round_up = ~neg & (gd | sk);
             default: round_up = 1'b0;
         endcase
     endfunction
@@ -47,7 +48,7 @@ module fp_round (
 
     // Round, then add into the exponent field: the hidden bit (or a rounding
     // carry) bumps the exponent, so subnormal -> normal needs no special case.
-    wire        inc     = round_up(mq[0], gq, sq);
+    wire        inc     = round_up(rm, sign, mq[0], gq, sq);
     wire [24:0] rounded = {1'b0, mq} + 25'(inc);
     wire [8:0]  e_adj   = subnormal ? 9'd0 : 9'(e - 11'sd1);
     wire [31:0] packed_ = {e_adj, 23'b0} + {7'b0, rounded};
@@ -63,7 +64,7 @@ module fp_round (
 
     // Tiny after rounding: rounding the 24-bit value (unbounded exponent)
     // must still land below the smallest normal number.
-    wire inc24      = round_up(m[0], g, st);
+    wire inc24      = round_up(rm, sign, m[0], g, st);
     wire tiny_carry = (e == 11'sd0) & (&m) & inc24;
     assign underflow = subnormal & ~tiny_carry & inexact;
 endmodule

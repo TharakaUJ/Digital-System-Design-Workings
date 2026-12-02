@@ -65,7 +65,7 @@ module fp_special (
                 nv = 1'b1;
             end else if (a_inf | b_zero) begin
                 result = {sx, INF};
-                dz = b_zero;                                    // x/0, x finite
+                dz = b_zero & ~a_inf;                            // x/0, x finite
             end else if (a_zero | b_inf) begin
                 result = {sx, 31'b0};
             end else begin
