@@ -1,3 +1,6 @@
 build/
 **/*.vcd
 reports/
+
+# Current project for the top-level Makefile
+.project
