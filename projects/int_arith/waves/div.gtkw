@@ -1,0 +1,54 @@
+[*] GTKWave layout for build/div.vcd  (make demo TEST=div / make wave TEST=div)
+[timestart] 0
+[size] 1600 900
+[signals_width] 260
+[sst_expanded] 1
+[sst_vpaned_height] 250
+@200
+-Inputs
+@28
+tb_div.clk
+tb_div.start
+@24
+tb_div.width_bits[7:0]
+@28
+tb_div.sgn
+@424
+tb_div.a_eff[127:0]
+tb_div.b_eff[127:0]
+tb_div.exp_q[127:0]
+tb_div.exp_r[127:0]
+@200
+-FAST: radix-4, 2 quotient bits per clock (w/2+1 cycles)
+@28
+tb_div.busy1
+tb_div.done1
+tb_div.z1
+@24
+tb_div.d1.g_fast.core.cnt[7:0]
+tb_div.d1.g_fast.core.dig[1:0]
+@28
+tb_div.d1.g_fast.core.ge1
+tb_div.d1.g_fast.core.ge2
+tb_div.d1.g_fast.core.ge3
+@22
+tb_div.d1.g_fast.core.R[127:0]
+tb_div.d1.g_fast.core.Q[127:0]
+@424
+tb_div.q1[127:0]
+tb_div.r1[127:0]
+@200
+-SMALL: restoring, 1 quotient bit per clock (w+1 cycles)
+@28
+tb_div.busy0
+tb_div.done0
+@24
+tb_div.d0.g_small.core.cnt[7:0]
+@28
+tb_div.d0.g_small.core.ge
+@22
+tb_div.d0.g_small.core.R[127:0]
+tb_div.d0.g_small.core.Q[127:0]
+@424
+tb_div.q0[127:0]
+tb_div.r0[127:0]

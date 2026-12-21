@@ -1,9 +1,3 @@
-//============================================================================
-// ksa.v : Kogge-Stone parallel-prefix adder (W bits, no carry-in/out)
-// log2(W) prefix levels -> minimum depth, at the price of O(W log W) cells.
-// (Written as an unrolled loop: every level halves nothing, it doubles the
-//  prefix span: 1,2,4,...)
-//============================================================================
 module ksa #(parameter W = 32) (
     input  [W-1:0] a,
     input  [W-1:0] b,

@@ -1,0 +1,34 @@
+[*] GTKWave layout for build/simple_mul8.vcd  (make demo TEST=simple_mul8)
+[timestart] 0
+[size] 1600 900
+[signals_width] 260
+[sst_expanded] 1
+[sst_vpaned_height] 250
+@28
+tb_simple_mul8.clk
+tb_simple_mul8.rst_n
+tb_simple_mul8.start
+tb_simple_mul8.is_signed
+@200
+-Read as unsigned
+@24
+tb_simple_mul8.a[7:0]
+tb_simple_mul8.b[7:0]
+@200
+-Read as signed
+@424
+tb_simple_mul8.a[7:0]
+tb_simple_mul8.b[7:0]
+@200
+-Multiplier (fast or small: see ARCH)
+@28
+tb_simple_mul8.busy
+tb_simple_mul8.done
+@200
+-product as unsigned
+@24
+tb_simple_mul8.product[15:0]
+@200
+-product as signed
+@424
+tb_simple_mul8.product[15:0]

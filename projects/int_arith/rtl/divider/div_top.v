@@ -1,15 +1,3 @@
-//============================================================================
-// div_top.v : run-time configurable 8/16/32/64/128-bit integer divider
-//
-//   width_sel : 0=8 1=16 2=32 3=64 4=128
-//   is_signed : 1 = two's complement (quotient truncates toward zero,
-//               remainder takes the sign of the dividend)
-//   ARCH = 1  : radix-4 (performance, w/2+1 cycles)
-//   ARCH = 0  : radix-2 restoring (minimum logic, w+1 cycles)
-//   Divide by zero: quotient = all ones, remainder = dividend, div_by_zero=1.
-//   Signed overflow (MIN / -1) wraps to MIN, remainder 0.
-//   Outputs are valid while done=1 and until the next start.
-//============================================================================
 module div_top #(parameter ARCH = 1) (
     input              clk,
     input              rst_n,

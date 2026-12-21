@@ -1,9 +1,3 @@
-//============================================================================
-// div_radix4.v : HIGH-PERFORMANCE divider (radix-4, UNSIGNED)
-//   2 quotient bits / clock: sh is compared with D, 2D, 3D in parallel
-//   (three subtractors) and the largest multiple that fits is selected.
-//   Latency = w/2 + 1 cycles (half of the restoring divider).
-//============================================================================
 module div_radix4 (
     input              clk,
     input              rst_n,

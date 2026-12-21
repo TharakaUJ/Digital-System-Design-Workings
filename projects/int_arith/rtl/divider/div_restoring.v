@@ -1,9 +1,3 @@
-//============================================================================
-// div_restoring.v : LOW-COST divider (radix-2 restoring, UNSIGNED)
-//   1 quotient bit / clock, one subtractor.  Latency = w + 1 cycles.
-//   {R,Q} shift register trick: dividend bits leave Q as quotient bits enter.
-//   Division by zero: q = all ones, r = dividend (falls out naturally).
-//============================================================================
 module div_restoring (
     input              clk,
     input              rst_n,

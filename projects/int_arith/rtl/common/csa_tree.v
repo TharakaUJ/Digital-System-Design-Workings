@@ -1,10 +1,7 @@
-//============================================================================
-// csa_tree.v : Wallace-style carry-save reduction of N operands (W bits each)
-// down to two vectors (s, c) with  sum(ops) == s + c  (mod 2^W).
-// Built recursively: each level groups operands in threes using 3:2 counters
-// (full adders), so depth is ~ log_{1.5}(N).
-//============================================================================
-module csa_tree #(parameter N = 4, parameter W = 8) (
+module csa_tree #(
+    parameter N = 4,
+    parameter W = 8
+) (
     input  [N*W-1:0] ops,
     output [W-1:0]   s,
     output [W-1:0]   c

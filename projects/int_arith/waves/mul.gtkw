@@ -1,0 +1,41 @@
+[*] GTKWave layout for build/mul.vcd  (make demo TEST=mul / make wave TEST=mul)
+[timestart] 0
+[size] 1600 900
+[signals_width] 260
+[sst_expanded] 1
+[sst_vpaned_height] 250
+@200
+-Inputs
+@28
+tb_mul.clk
+tb_mul.start
+@24
+tb_mul.width_bits[7:0]
+@28
+tb_mul.sgn
+@424
+tb_mul.a_eff[127:0]
+tb_mul.b_eff[127:0]
+tb_mul.expected[255:0]
+@200
+-FAST: Booth radix-4 + Wallace + Kogge-Stone (2 cycles)
+@28
+tb_mul.busy1
+tb_mul.done1
+@22
+tb_mul.d1.g_fast.a_r[127:0]
+tb_mul.d1.g_fast.b_r[127:0]
+@424
+tb_mul.p1[255:0]
+@200
+-SMALL: shift-add, 1 bit per clock (w+2 cycles)
+@28
+tb_mul.busy0
+tb_mul.done0
+@24
+tb_mul.d0.g_small.core.cnt[7:0]
+@22
+tb_mul.d0.g_small.core.acc[127:0]
+tb_mul.d0.g_small.core.mpl[127:0]
+@424
+tb_mul.p0[255:0]

@@ -1,0 +1,37 @@
+[*] GTKWave layout for build/simple_div16.vcd  (make demo TEST=simple_div16)
+[timestart] 0
+[size] 1600 900
+[signals_width] 260
+[sst_expanded] 1
+[sst_vpaned_height] 250
+@28
+tb_simple_div16.clk
+tb_simple_div16.rst_n
+tb_simple_div16.start
+tb_simple_div16.is_signed
+@200
+-Read as unsigned
+@24
+tb_simple_div16.dividend[15:0]
+tb_simple_div16.divisor[15:0]
+@200
+-Read as signed
+@424
+tb_simple_div16.dividend[15:0]
+tb_simple_div16.divisor[15:0]
+@200
+-Divider (fast or small: see ARCH)
+@28
+tb_simple_div16.busy
+tb_simple_div16.done
+tb_simple_div16.div_by_zero
+@200
+-Results as unsigned
+@24
+tb_simple_div16.quotient[15:0]
+tb_simple_div16.remainder[15:0]
+@200
+-Results as signed
+@424
+tb_simple_div16.quotient[15:0]
+tb_simple_div16.remainder[15:0]

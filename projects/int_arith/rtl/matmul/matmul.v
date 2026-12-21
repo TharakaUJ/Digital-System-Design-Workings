@@ -1,19 +1,3 @@
-//============================================================================
-// matmul.v : run-time configurable 3x3 / 5x5 / 7x7 signed matrix multiplier
-//            C = A x B, optimised for PERFORMANCE
-//
-//   * Fully parallel: all N^3 products of the largest (7x7) case exist in
-//     hardware (343 Booth multipliers); smaller sizes gate unused products.
-//   * Each C[i][j] = sum_k A[i][k]*B[k][j] is reduced by a CSA tree and one
-//     Kogge-Stone adder.
-//   * 2-stage pipeline (products | reduction), throughput = 1 matrix/clock,
-//     latency = 2 clocks.
-//
-//   size_sel : 0 -> 3x3   1 -> 5x5   2 -> 7x7
-//   Elements are DW-bit signed, stored row-major in a 7x7 frame:
-//       element (i,j) = flat[(i*7+j)*DW +: DW]     (i,j < N, rest ignored)
-//   C elements are AW = 2*DW+3 bits (no overflow possible).
-//============================================================================
 module matmul #(parameter DW = 8) (
     input                    clk,
     input                    rst_n,
@@ -26,12 +10,19 @@ module matmul #(parameter DW = 8) (
 );
     localparam AW = 2*DW + 3;
 
-    wire [3:0] n = (size_sel == 2'd0) ? 4'd3 : (size_sel == 2'd1) ? 4'd5 : 4'd7;
+    // stage 0: input registers
+    reg [49*DW-1:0] a_r, b_r;
+    reg [1:0]       sel_r;
+    always @(posedge clk) begin
+        a_r <= a_flat; b_r <= b_flat; sel_r <= size_sel;
+    end
 
-    reg v1;
+    wire [3:0] n = (sel_r == 2'd0) ? 4'd3 : (sel_r == 2'd1) ? 4'd5 : 4'd7;
+
+    reg v0, v1;
     always @(posedge clk or negedge rst_n)
-        if (!rst_n) begin v1 <= 0; out_valid <= 0; end
-        else        begin v1 <= in_valid; out_valid <= v1; end
+        if (!rst_n) begin v0 <= 0; v1 <= 0; out_valid <= 0; end
+        else        begin v0 <= in_valid; v1 <= v0; out_valid <= v1; end
 
     genvar i, j, k;
     generate
@@ -39,8 +30,8 @@ module matmul #(parameter DW = 8) (
             for (j = 0; j < 7; j = j + 1) begin : col
                 wire [7*AW-1:0] ops;
                 for (k = 0; k < 7; k = k + 1) begin : pk
-                    wire [DW-1:0]   ae = a_flat[(i*7+k)*DW +: DW];
-                    wire [DW-1:0]   be = b_flat[(k*7+j)*DW +: DW];
+                    wire [DW-1:0]   ae = a_r[(i*7+k)*DW +: DW];
+                    wire [DW-1:0]   be = b_r[(k*7+j)*DW +: DW];
                     wire [2*DW-1:0] pc;
                     mul_booth_csa #(.W(DW)) m (.a(ae), .b(be), .sgn(1'b1), .p(pc));
 
