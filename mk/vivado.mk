@@ -5,7 +5,7 @@
 #
 #   SYN_PARAMS = 'N=8 W=4'  parameter (generic) overrides of the synthesis top
 
-VIVADO_DIR    := $(BUILD_DIR)/vivado/$(TEST)
+VIVADO_DIR    := $(BUILD_DIR)/vivado/$(BUILD_NAME)
 VIVADO_ENV    := _JAVA_AWT_WM_NONREPARENTING=1 PATH="$(VIVADO_BIN):$$PATH"
 VIVADO_BATCH   = cd $(VIVADO_DIR) && $(VIVADO_ENV) $(VIVADO) -mode batch -notrace \
                  -nojournal -log $(1).log -source $(ROOT)/scripts/vivado/flow.tcl -tclargs $(1)

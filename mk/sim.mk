@@ -46,8 +46,9 @@ WAVE ?= $(shell ls -t $(BUILD_DIR)/*.vcd $(BUILD_DIR)/*.fst 2>/dev/null | head -
 wave:
 	@test -n "$(WAVE)" || { echo "No waveform in $(BUILD_DIR)/. Run 'make run' first."; exit 1; }
 	@echo "Opening $(WAVE)"
-	@if [ -f "$(basename $(WAVE)).gtkw" ]; then \
-		$(GTKWAVE) "$(WAVE)" "$(basename $(WAVE)).gtkw" >/dev/null 2>&1 & \
+	@gtkw=$$(ls "$(basename $(WAVE)).gtkw" "waves/$(notdir $(basename $(WAVE))).gtkw" 2>/dev/null | head -n1); \
+	if [ -n "$$gtkw" ]; then \
+		echo "Layout  $$gtkw"; $(GTKWAVE) "$(WAVE)" "$$gtkw" >/dev/null 2>&1 & \
 	else \
 		$(GTKWAVE) "$(WAVE)" >/dev/null 2>&1 & \
 	fi

@@ -4,7 +4,7 @@
 # pin file every port is a virtual pin (fine for resource / Fmax numbers, not
 # for a board). A pin file can reuse the board's: see boards/de2_115/.
 
-QUARTUS_DIR := $(BUILD_DIR)/quartus/$(TEST)
+QUARTUS_DIR := $(BUILD_DIR)/quartus/$(BUILD_NAME)
 Q_OUT       := output_files
 Q_SOF       := $(Q_OUT)/$(TEST).sof
 Q_FLAGS     := --read_settings_files=on --write_settings_files=off
@@ -34,8 +34,12 @@ quartus_check: check_test
 quartus_setup: quartus_check
 	$(Q_IN) quartus_sh -t $(ROOT)/scripts/quartus/setup.tcl
 
-quartus_open: quartus_setup
-	$(Q_IN) nohup quartus $(TEST) >/dev/null 2>&1 &
+# Opens an existing project as it is (keeps its compilation results);
+# creates it first only when there is none
+quartus_open: quartus_check
+	@test -f $(QUARTUS_DIR)/$(TEST).qpf || $(MAKE) --no-print-directory quartus_setup
+	$(Q_IN) nohup quartus $(TEST).qpf >/dev/null 2>&1 &
+	@echo "Quartus is starting with $(QUARTUS_DIR)/$(TEST).qpf"
 
 quartus_synth: quartus_setup
 	$(Q_IN) quartus_map $(TEST) $(Q_FLAGS)
@@ -63,7 +67,7 @@ quartus_reports:
 		[ -f "$$f" ] || continue; cp "$$f" $(REPORT_DIR)/; \
 		echo "=== $$(basename $$f)"; cat "$$f"; \
 	done
-	@r=$(QUARTUS_DIR)/$(Q_OUT)/$(TEST).sta.rpt; [ -f $$r ] && awk '/^; Slow 1200mV 85C Model Fmax Summary/{f=1} f&&/MHz/{gsub(/;/," "); print "=== Fmax (slow 85C): " $$1 " " $$2 "  (restricted " $$3 " " $$4 ")  clock " $$5; exit}' $$r || true
+	@r=$(QUARTUS_DIR)/$(Q_OUT)/$(TEST).sta.rpt; [ -f $$r ] && awk '/^; Slow 1200mV 85C Model Fmax Summary/{f=1} f&&/MHz/{gsub(/;/," "); print "=== Fmax (slow 85C): " $$1 " " $$2 "  (restricted " $$3 " " $$4 ")  clock " $$5; n++} f&&n&&/^$$/{exit}' $$r || true
 	@echo "Full reports: $(QUARTUS_DIR)/$(Q_OUT)/*.rpt"
 
 quartus_fpga_clean:

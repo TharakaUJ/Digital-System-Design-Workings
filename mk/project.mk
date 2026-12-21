@@ -45,7 +45,11 @@ PINS_TCL  ?= $(wildcard constraints/$(TEST)_pins.tcl)
 
 TEST_TARGET ?= sim_all
 SYN_PARAMS  ?=
-REPORT_DIR  := reports/$(TEST)
+# VARIANT keeps builds of one test with different SYN_PARAMS apart:
+# build/<tool>/<test>_<variant>/ and reports/<test>_<variant>/
+VARIANT     ?=
+BUILD_NAME  := $(TEST)$(if $(strip $(VARIANT)),_$(strip $(VARIANT)))
+REPORT_DIR  := reports/$(BUILD_NAME)
 PASS_PATTERN ?=
 
 .DEFAULT_GOAL := help
@@ -91,6 +95,7 @@ info: check_test
 	@echo "RTL       $(RTL_SRCS)"
 	@echo "TB        $(TB_SRCS)"
 	@echo "XDC       $(or $(XDC),-  (none: out-of-context, $(CLK_PERIOD) ns on '$(CLK_PORT)'))"
+	@echo "BUILD     $(BUILD_NAME)$(if $(SYN_PARAMS),  (SYN_PARAMS=$(SYN_PARAMS)))  -> $(BUILD_DIR)/$(FPGA)/$(BUILD_NAME)/"
 
 check_test:
 	@test -f "$(TEST_FILE)" || { echo "No test '$(TEST)'. Tests in $(PROJECT): $(TESTS)"; exit 1; }
